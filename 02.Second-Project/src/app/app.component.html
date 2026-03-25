@@ -1,10 +1,75 @@
+<div class="page">
+  <header>
+    <h1>Gym Progress Tracker</h1>
+    <p>Registra tus sets, repeticiones y peso para ver tu progreso.</p>
+  </header>
 
-<!-- <p>  <input type="text"[(ngModel)]="imgParent"></p> -->
-<!-- <button (click)="toggleImg()">Toggle Img</button>
-<p>{{showImage}}</p> -->
+  <section class="card">
+    <h2>Nuevo entrenamiento</h2>
 
-<!-- <app-img  *ngIf="showImage" (loaded)="onLoaded($event)" [img]="imgParent"></app-img> -->
+    <label>
+      Ejercicio
+      <select [(ngModel)]="selectedExercise">
+        <option *ngFor="let exercise of exercises" [ngValue]="exercise">{{ exercise }}</option>
+      </select>
+    </label>
 
-<app-products></app-products>
+    <div class="sets-list">
+      <div class="set-row" *ngFor="let set of draftSets; let i = index; trackBy: trackByIndex">
+        <label>
+          Reps
+          <input type="number" min="1" [(ngModel)]="set.reps" />
+        </label>
+        <label>
+          Peso (kg)
+          <input type="number" min="0" [(ngModel)]="set.weight" />
+        </label>
+        <button type="button" class="ghost" (click)="removeSet(i)">Quitar</button>
+      </div>
+    </div>
 
+    <div class="actions">
+      <button type="button" class="ghost" (click)="addSet()">+ Añadir set</button>
+    </div>
 
+    <label>
+      Notas
+      <textarea rows="2" [(ngModel)]="notes" placeholder="Ej: técnica, descanso, sensaciones..."></textarea>
+    </label>
+
+    <button type="button" class="primary" (click)="saveWorkout()">Guardar entrenamiento</button>
+  </section>
+
+  <section class="card">
+    <h2>Progresión</h2>
+    <div class="stats" *ngIf="workouts.length; else noData">
+      <article *ngFor="let exercise of exercises">
+        <h3>{{ exercise }}</h3>
+        <p><strong>{{ getWorkoutCount(exercise) }}</strong> sesiones</p>
+        <p>Mejor peso: <strong>{{ getBestWeight(exercise) }} kg</strong></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Historial</h2>
+    <div class="history" *ngIf="workouts.length; else noData">
+      <article class="entry" *ngFor="let workout of workouts">
+        <div>
+          <h3>{{ workout.exercise }}</h3>
+          <small>{{ workout.date | date: 'medium' }}</small>
+        </div>
+        <ul>
+          <li *ngFor="let set of workout.sets">{{ set.reps }} reps × {{ set.weight }} kg</li>
+        </ul>
+        <p class="volume">Volumen total: {{ getTotalVolume(workout) }} kg</p>
+        <p *ngIf="workout.notes">{{ workout.notes }}</p>
+        <button type="button" class="danger" (click)="deleteWorkout(workout.id)">Eliminar</button>
+      </article>
+    </div>
+  </section>
+
+  <ng-template #noData>
+    <p class="empty">Todavía no hay datos. Registra tu primer entrenamiento 💪</p>
+  </ng-template>
+</div>

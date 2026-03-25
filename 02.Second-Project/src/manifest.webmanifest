@@ -1,0 +1,16 @@
+{
+  "name": "Gym Progress Tracker",
+  "short_name": "GymTracker",
+  "theme_color": "#0b1020",
+  "background_color": "#0b1020",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "assets/images/default.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
